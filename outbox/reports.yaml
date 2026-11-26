@@ -10325,6 +10325,46 @@ reports:
       and the status text never says the order is waiting for a swap approval, so a trader cannot tell it from a normal resting bid. The fee ceiling 0.3257 USD against an order of 0.0065 USD is 50 times the order.
       Tested with one order, route CEX only; the order is still open when this is filed and the operator will cancel it.
 
+  - key: bioai-skin-aging-answered-with-the-cancer-diet-of-skin-disorder
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=skin%20aging
+    title: "BioAI: 'skin aging', 'wrinkles' and 'vitamin c for skin' are answered with the generic 'skin disorder' diet, whose vitamin C and vitamin E citations are cancer papers"
+    expected: >
+      A question about skin aging or wrinkles gets a diet and citations about skin aging, or BioAI says it has no engineered diet for that goal.
+    actual: >
+      2026-11-26. /ask?via=claude&q=skin%20aging, q=wrinkles and q=vitamin%20c%20for%20skin all say "filed in the research as skin disorder" and give the BIOMIC-42 diet "score 83 out of 100".
+      Its "Body processes it addresses" are Cancer-promoting change, Viral infection, Bacterial infection, Blood clotting, Lung inflammation, Skin inflammation, Joint inflammation, Immune attack on self; nothing on collagen, elasticity or photoaging.
+      The citations of the diet (q=skin%20disorder&show=diet) for vitamin C are PMID 42783453 "Combined Molecular Hydrogen and Vitamin C Treatment in Irradiated Normal and Cancer Cell Models" and PMID 42775932 "Dual-Pronged Light-Free Photodynamic Immunotherapy Enabled by a Chemiexcited Hydrogel";
+      for vitamin E, PMID 42510540 "The Redox Paradox of Natural Supplements in Cancer" and PMID 42506946 "Cathepsin B-activated vitamin E prodrugs ... triple-negative breast cancer" (titles from PubMed esummary).
+      The same answer lists "Signs and symptoms in the research on this: Cataract, Distance esotropia" and predicts "Posterior mediastinal mass".
+      Meanwhile GET /api/v1/healthspan/score?q=skin%20aging (and q=wrinkles) returns {"status":"unresolved","detail":"No condition or symptom was recognised."}, so the documented data endpoint and /ask disagree on whether the subject exists. "wrinkles" and "skin aging" are both on the connect page's "Skin and aging" list of ready subjects.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=wrinkles -> 'filed in the research as skin disorder', diet score 83"
+      - "Open https://biomiv.com/ask?via=claude&q=skin%20disorder&show=diet -> vitamin C cites 42783453, 42775932; vitamin E cites 42510540, 42506946; read their titles on PubMed"
+      - "GET https://biomiv.com/api/v1/healthspan/score?q=skin%20aging -> status unresolved"
+    body: >
+      A person asking an AI agent about wrinkles is told a diet "engineered" for their question and shown cancer and infection papers as its support. Either map skin aging to its own subject or say there is no engineered diet for it, as /ask already does for "vitamin c collagen" ("There is no engineered diet for vitamin c collagen").
+      One run on one day; we did not check other subjects that may fall back to a broad parent the same way.
+
+  - key: bioai-relations-read-backwards-and-drugs-shown-as-plant-compounds
+    severity: low
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=skin%20disorder&show=foods
+    title: "BioAI: relation lines read backwards ('Capsicum annuum: is found in Histamine', '(+)-catechin: contains Filipendula ulmaria'), 'okra is rich in dioxygen', and medicines listed as plant compounds"
+    expected: >
+      A plant contains a compound, not the other way round; a food is "rich in" a nutrient; medicines are not listed as plant compounds or phytochemicals.
+    actual: >
+      2026-11-26, /ask?via=claude&q=skin%20disorder&show=foods shows: "okra (raw): is rich in dioxygen"; "(+)-catechin: contains Filipendula ulmaria"; "apigenin: contains Filipendula ulmaria";
+      "Capsicum annuum: is found in Histamine (traditional use)"; "Physalis angulata: is found in dexamethasone (through a constituent)".
+      Under "Phytochemicals" it lists aspirin and dioxygen; under "Plant compounds" 6-methylprednisolone, Hydramycin and "Heparin, Low-Molecular-Weight".
+      The JSON has the same wording, so it is the data, not the page: GET /api/v1/healthspan/score?q=skin%20disorder has Brassica oleracea with "why": "is found in Histamine" and aspirin with "kind": "phytochemical".
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=skin%20disorder&show=foods and read the Foods, Micronutrients, Phytochemicals and Plant compounds lists"
+      - "GET https://biomiv.com/api/v1/healthspan/score?q=skin%20disorder, search for 'is found in Histamine' and 'dukeaspirin_phytochemical'"
+    body: >
+      These lines are what an AI agent relays to a person as "foods and plant compounds linked to it". Seen on one subject; the same relation types likely recur on others.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on

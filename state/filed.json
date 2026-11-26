@@ -7511,6 +7511,34 @@
     "379": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-skin-aging-answered-with-the-cancer-diet-of-skin-disorder",
+   "nodeids": [],
+   "report_ids": [
+    396
+   ],
+   "title": "BioAI: 'skin aging', 'wrinkles' and 'vitamin c for skin' are answered with the generic 'skin disorder' diet, whose vitamin C and vitamin E citations are cancer papers",
+   "filed_at": "2026-11-26T13:04:41+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "396": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-relations-read-backwards-and-drugs-shown-as-plant-compounds",
+   "nodeids": [],
+   "report_ids": [
+    397
+   ],
+   "title": "BioAI: relation lines read backwards ('Capsicum annuum: is found in Histamine', '(+)-catechin: contains Filipendula ulmaria'), 'okra is rich in dioxygen', and medicines listed as plant compounds",
+   "filed_at": "2026-11-26T13:04:51+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "397": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }
