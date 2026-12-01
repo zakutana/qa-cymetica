@@ -7539,6 +7539,20 @@
     "397": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-muscle-injury-answered-as-muscle-weakness-with-nux-vomica-as-a-lead",
+   "nodeids": [],
+   "report_ids": [
+    403
+   ],
+   "title": "BioAI: 'muscle injury', 'muscle strain' and 'muscle recovery' are answered as 'Muscle weakness', with Strychnos nux-vomica and comfrey as botanical leads and no caution",
+   "filed_at": "2026-12-01T09:08:43+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "403": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }

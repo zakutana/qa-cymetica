@@ -10365,6 +10365,25 @@ reports:
     body: >
       These lines are what an AI agent relays to a person as "foods and plant compounds linked to it". Seen on one subject; the same relation types likely recur on others.
 
+  - key: bioai-muscle-injury-answered-as-muscle-weakness-with-nux-vomica-as-a-lead
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=muscle%20injury
+    title: "BioAI: 'muscle injury', 'muscle strain' and 'muscle recovery' are answered as 'Muscle weakness', with Strychnos nux-vomica and comfrey as botanical leads and no caution"
+    expected: >
+      A question about recovering from a muscle injury gets an answer about muscle injury, and a plant known to be poisonous is not offered as a lead without saying so.
+    actual: >
+      2026-12-01. /ask?via=claude&q=muscle%20strain, q=muscle%20recovery and q=peptides%20for%20muscle%20recovery all say "Here is what research is saying about Muscle weakness"; q=muscle%20injury says "injury, Muscle weakness".
+      All four list "Conditions in the research on this: iatrogenic botulism, Liddle syndrome" and "Curated records list these as studied treatments for Muscle weakness: ... Raloxifene Hydrochloride, benserazide, levodopa drug combination".
+      All four list "Botanicals the relationship model predicts (not yet on record, leads to check): Symphytum officinale, Strychnos nux-vomica, Zingiber officinale". Strychnos nux-vomica is the source of strychnine and oral comfrey is restricted for liver toxicity; the answer gives no caution for either, only "leads to check".
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=muscle%20strain (add &n=1 if it says it is being written) -> 'what research is saying about Muscle weakness'"
+      - "Read the Botanicals line -> Symphytum officinale, Strychnos nux-vomica, Zingiber officinale"
+      - "Same for q=muscle%20recovery, q=muscle%20injury, q=peptides%20for%20muscle%20recovery"
+    body: >
+      Same pattern as #396 (a subject falls back to a broader or different parent), here with a safety edge: an AI agent relays this answer to a person recovering from an injury.
+      Either keep predicted botanicals with a known toxicity out of a person-facing answer or carry the toxicity next to them. One day, four phrasings; the engineered diet was still "being worked out" when we read it.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on
