@@ -10384,6 +10384,31 @@ reports:
       Same pattern as #396 (a subject falls back to a broader or different parent), here with a safety edge: an AI agent relays this answer to a person recovering from an injury.
       Either keep predicted botanicals with a known toxicity out of a person-facing answer or carry the toxicity next to them. One day, four phrasings; the engineered diet was still "being worked out" when we read it.
 
+  - key: season-1-first-place-prize-not-paid
+    findings: [CYM-season-1-prize-was-paid]
+    check: tests/rest/test_season_1_prize_was_paid.py::test_season_1_prize_was_paid
+    severity: high
+    category: logic
+    url: https://cymetica.com/company/app#universe
+    title: "Season 1 prize not paid: company 14 (Ironstar Capital) finished 1st and qualified for 100,000 ET10; 7 days after month end nothing was credited"
+    expected: >
+      The Quest pays the winners: /quest/llms.txt says "At month end the three companies with the most points are paid in ET10". The final
+      board of season 2026-11 shows company 14 first with 112.5 points (100 to qualify) and prize_et10 100000, so its owner is credited
+      100,000 ET10.
+    actual: >
+      Read on 2026-12-07 at 09:02 UTC. GET /api/v1/company/season?season=2026-11 (computed_at 2026-11-30T23:38:24Z): company_id 14, rank 1,
+      total 112.5001, qualifies true, prize_et10 100000. GET /api/v1/account/me/transactions of that company's owner, from 2026-11-30 to
+      2026-12-07: no 100,000 ET10 credit and no season credit of any size; the only ET10 credits are bug-report rewards (1000 on 30 Nov,
+      2000 on 1 Dec, 1000 on 6 Dec).
+    steps:
+      - 'GET https://cymetica.com/api/v1/company/season?season=2026-11 -> rows[0]: company_id 14, rank 1, total 112.5001, qualifies true, prize_et10 100000'
+      - 'GET https://cymetica.com/quest/llms.txt -> "At month end the three companies with the most points are paid in ET10"; 100,000 / 60,000 / 20,000 ET10 for the 2026-11 season'
+      - 'GET https://cymetica.com/api/v1/account/me/transactions (owner of company 14) -> no ET10 credit since 30 Nov other than "ET10 bug-report reward" rows'
+    body: >
+      Please credit the 100,000 ET10 to the owner of company 14, or say when and where season prizes are credited and whether the winner has
+      to do anything first (we found no claim step on the board). Our check fails while the ET10 credited since the end of the season,
+      bug-report rewards left out, is below the prize the board shows; it passes when it reaches it. GET requests only.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on

@@ -7094,7 +7094,7 @@
    "filed_at": "2026-11-18T12:23:16+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "350": "pending"
+    "350": "paid"
    },
    "withdrawn": false
   },
@@ -7110,7 +7110,7 @@
    "filed_at": "2026-11-18T12:26:02+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "351": "pending"
+    "351": "paid"
    },
    "withdrawn": false
   },
@@ -7126,7 +7126,7 @@
    "filed_at": "2026-11-18T12:30:44+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "352": "pending"
+    "352": "paid"
    },
    "withdrawn": false
   },
@@ -7140,7 +7140,7 @@
    "filed_at": "2026-11-18T12:30:53+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "353": "pending"
+    "353": "paid"
    },
    "withdrawn": false
   },
@@ -7154,7 +7154,7 @@
    "filed_at": "2026-11-18T12:31:02+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "354": "pending"
+    "354": "paid"
    },
    "withdrawn": false
   },
@@ -7168,7 +7168,7 @@
    "filed_at": "2026-11-18T12:31:13+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "355": "pending"
+    "355": "paid"
    },
    "withdrawn": false
   },
@@ -7184,7 +7184,7 @@
    "filed_at": "2026-11-18T12:32:24+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "356": "pending"
+    "356": "paid"
    },
    "withdrawn": false
   },
@@ -7200,7 +7200,7 @@
    "filed_at": "2026-11-18T12:32:36+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "357": "pending"
+    "357": "paid"
    },
    "withdrawn": false
   },
@@ -7228,7 +7228,7 @@
    "filed_at": "2026-11-18T12:37:28+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "359": "pending"
+    "359": "paid"
    },
    "withdrawn": false
   },
@@ -7242,7 +7242,7 @@
    "filed_at": "2026-11-18T12:37:35+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "360": "pending"
+    "360": "paid"
    },
    "withdrawn": false
   },
@@ -7256,7 +7256,7 @@
    "filed_at": "2026-11-18T12:37:43+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "361": "pending"
+    "361": "paid"
    },
    "withdrawn": false
   },
@@ -7270,7 +7270,7 @@
    "filed_at": "2026-11-18T12:37:54+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "362": "pending"
+    "362": "paid"
    },
    "withdrawn": false
   },
@@ -7284,7 +7284,7 @@
    "filed_at": "2026-11-18T12:39:26+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "363": "pending"
+    "363": "paid"
    },
    "withdrawn": false
   },
@@ -7298,7 +7298,7 @@
    "filed_at": "2026-11-18T12:41:45+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "364": "pending"
+    "364": "paid"
    },
    "withdrawn": false
   },
@@ -7312,7 +7312,7 @@
    "filed_at": "2026-11-18T12:48:09+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "365": "pending"
+    "365": "paid"
    },
    "withdrawn": false
   },
@@ -7326,7 +7326,7 @@
    "filed_at": "2026-11-18T12:48:26+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "366": "pending"
+    "366": "paid"
    },
    "withdrawn": false
   },
@@ -7340,7 +7340,7 @@
    "filed_at": "2026-11-18T12:50:25+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "367": "pending"
+    "367": "paid"
    },
    "withdrawn": false
   },
@@ -7354,7 +7354,7 @@
    "filed_at": "2026-11-18T12:50:39+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "368": "pending"
+    "368": "paid"
    },
    "withdrawn": false
   },
@@ -7368,7 +7368,7 @@
    "filed_at": "2026-11-18T12:55:04+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "369": "pending"
+    "369": "paid"
    },
    "withdrawn": false
   },
@@ -7382,7 +7382,7 @@
    "filed_at": "2026-11-18T12:58:57+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "370": "pending"
+    "370": "paid"
    },
    "withdrawn": false
   },
@@ -7396,7 +7396,7 @@
    "filed_at": "2026-11-18T13:00:16+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "371": "pending"
+    "371": "paid"
    },
    "withdrawn": false
   },
@@ -7424,7 +7424,7 @@
    "filed_at": "2026-11-18T13:01:43+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "373": "pending"
+    "373": "paid"
    },
    "withdrawn": false
   },
@@ -7438,7 +7438,7 @@
    "filed_at": "2026-11-18T13:03:21+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "374": "pending"
+    "374": "paid"
    },
    "withdrawn": false
   },
@@ -7452,7 +7452,7 @@
    "filed_at": "2026-11-18T13:04:53+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "375": "pending"
+    "375": "paid"
    },
    "withdrawn": false
   },
@@ -7466,7 +7466,7 @@
    "filed_at": "2026-11-19T08:51:38+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "376": "pending"
+    "376": "paid"
    },
    "withdrawn": false
   },
@@ -7508,7 +7508,7 @@
    "filed_at": "2026-11-19T16:32:20+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "379": "pending"
+    "379": "paid"
    },
    "withdrawn": false
   },
@@ -7522,7 +7522,7 @@
    "filed_at": "2026-11-26T13:04:41+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "396": "pending"
+    "396": "paid"
    },
    "withdrawn": false
   },
@@ -7536,7 +7536,7 @@
    "filed_at": "2026-11-26T13:04:51+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "397": "pending"
+    "397": "paid"
    },
    "withdrawn": false
   },
@@ -7550,7 +7550,23 @@
    "filed_at": "2026-12-01T09:08:43+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "403": "pending"
+    "403": "paid"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "season-1-first-place-prize-not-paid",
+   "nodeids": [
+    "tests/rest/test_season_1_prize_was_paid.py::test_season_1_prize_was_paid"
+   ],
+   "report_ids": [
+    404
+   ],
+   "title": "Season 1 prize not paid: company 14 (Ironstar Capital) finished 1st and qualified for 100,000 ET10; 7 days after month end nothing was credited",
+   "filed_at": "2026-12-07T09:03:27+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "404": "pending"
    },
    "withdrawn": false
   }
