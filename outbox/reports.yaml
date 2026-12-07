@@ -10409,6 +10409,43 @@ reports:
       to do anything first (we found no claim step on the board). Our check fails while the ET10 credited since the end of the season,
       bug-report rewards left out, is below the prize the board shows; it passes when it reaches it. GET requests only.
 
+  - key: exchange-chart-history-cut-to-the-last-10000-fills
+    severity: high
+    category: logic
+    url: https://cymetica.com/exchange/et10-pro
+    title: "Exchange charts: history is cut to the last 10,000 fills, so the ET10/USDC 1D chart shows 4 days instead of 202, and flips between the two"
+    expected: >
+      GET /api/v1/exchange/{symbol}/chart?interval=1d&limit=500 returns the whole daily history every time (ET10: 202 candles from 2026-03-19), and the page's 1D, 4H and 1H charts show it.
+    actual: >
+      2026-12-07 UTC, the same request returns either the full series or only what the newest 10,000 fills cover. ET10 1d: 202 candles from 2026-03-19 (624,711 trades) at 09:01 to 09:05,
+      then 4 candles from 2026-12-04 (10,001 trades) at 09:07:50 to 09:11:37. ET10 1h: 500 candles from 11-16, or 75 candles from 12-04 07:00 (10,000 trades).
+      VAIX 4h: 384 candles from 02-22, or 16 candles from 11-27 (10,000 trades). VAIX 1h: 500 from 05-30, or 57 from 11-27. VAIX 15m gave 218 candles (10,000 trades) in every read, fewer than the 500 asked for.
+      On the page at about 09:11 UTC the ET10 1D chart showed only 4 to 7 December. Seen signed in and signed out. A trader sees three days of history and concludes the exchange does not keep it, though the same endpoint serves months a few minutes earlier.
+    steps:
+      - "GET https://cymetica.com/api/v1/exchange/ET10/chart?interval=1d&limit=500 several times over some minutes; count candles and sum trade_count"
+      - "GET https://cymetica.com/api/v1/exchange/VAIX/chart?interval=15m&limit=500 -> 218 candles, trade_count sums to exactly 10000"
+      - "Open https://cymetica.com/exchange/et10-pro, click 1D when the read is the short one"
+    body: >
+      Every short answer sums to 10,000 or 10,001 trades, which reads like a fallback query with a row limit on raw fills serving while the aggregated series is not ready.
+      ET10 prints about 3,000 fills a day, so 10,000 rows are about three days. GET requests only, no order involved.
+
+  - key: exchange-account-history-stops-at-50-on-the-page-and-500-in-api-and-csv
+    severity: medium
+    category: logic
+    url: https://cymetica.com/exchange/et10-pro
+    title: "Exchange account history cannot go back: the page shows 50 orders and 50 trades with no paging, the API and the CSV export stop silently at 500 fills"
+    expected: >
+      A trader can reach every order and fill of their own account: paging or "load more" on Order History and My Trades, and a CSV that holds all fills or says that it is cut.
+    actual: >
+      2026-12-07, signed in, account with fills since April. Order History shows 50 rows while GET /orders/history reports total 53; My Trades shows 50 rows; neither has paging.
+      GET /api/v1/exchange/ET10/trades/mine accepts at most limit=500 (2000 -> 422) and ignores offset (offset=500 returns the same 500 rows), and GET /trades/mine/csv, the page's CSV button, returns exactly 500 rows,
+      oldest 2026-04-04, with nothing saying more exist. They do: order 46da4e07 (2026-04-04, status filled) has filled_quantity 26166.187 while the fills listed for it sum to 16166.187, so at least 10000 ET10 of fills are older than the 500th row and are not reachable.
+    steps:
+      - "Signed in on https://cymetica.com/exchange/et10-pro with an account that has more than 500 fills, open Order History and My Trades: 50 rows each"
+      - "GET /api/v1/exchange/ET10/trades/mine?limit=500&offset=500 -> same rows as offset 0; GET /trades/mine/csv -> 500 rows"
+    body: >
+      The data is evidently kept (the orders endpoint knows the 2026-04-04 order and its full filled quantity); it is only not served. For tax and reconciliation a CSV that silently stops is the part that matters. GET requests only.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on

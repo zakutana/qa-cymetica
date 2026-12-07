@@ -8,6 +8,8 @@ Co jsme se domluvili, že je další krok, a ještě to není hotové. Píše se
 
 ---
 
+- [ ] 2026-12-07  Burza, historie (jeho dotaz): graf se střídavě ořízne na posledních 10 000 obchodů (ET10 1D 4 svíčky místo 202), podáno #405; účet 50 řádků na stránce, 500 v API/CSV, podáno #406. Stav #358-#379: paid kromě #358, #372, #377, #378 (pending; #358 a #378 dnes pořád platí). #376 (Stop-Limit) a #379 (SBIO) jsou paid, neověřeno - chce jeho kliknutí.
+
 - [ ] 2026-11-21  MethylMap ET-35827 dodán (https://biomiv.com/healthbuilder/apps/methylmap): 21. 11. otestováno se syntetickými soubory (23andMe muž, Ancestry žena s minus-strand a no-call, VCF s/bez reference): coverage, šedá, MAO-A "variant" u muže, flip řetězce sedí. Chybí z Done when: PDF/foto reportu se nečte (stránka to přiznává), MyHeritage/FTDNA/Living DNA/tellmeGen/.gz/.zip neotestováno, "pod 2 minuty" neměřeno. Verdikt jeho; neposílat sám. Redesign mock: `outbox/methylmap-redesign` (preview `methylmap-redesign`, http://127.0.0.1:8850/, `?orig` = jejich stránka): jejich živá stránka + naše CSS/JS navrch, jen rozložení, žádný nový text ani barva. Čeká na jeho verdikt; změnu podat jen na jeho slovo.
 
 - [ ] 2026-11-19  Spolupráce s Nexusem na hledání edge/signálu: A2A-0133 poslána (stránka /performance-history/compare, 3 otázky: JSON řádků pokusů, interval spolehlivosti overlap průměru, zmrazený forward test, jen paper). První automatická odpověď byla vedle tématu (landing page). Čekáme na hlubokou odpověď do 24 h; po ní přepočítat čísla z jejich publikovaných řádků.
