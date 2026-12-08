@@ -31,6 +31,7 @@ state/pace.json
 state/gem_audit/
 state/casino/
 state/league/
+state/scout/
 evidence/
 
 # The /company mockup's downloaded textures and models (CC0, ambientCG and Poly Haven): the bodies stay out

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Aeon",
+    "domain": "aeon.fun",
+    "why": "Open-source autonomous agent framework; its own live instance runs the project's growth work on scheduled jobs (ships pull requests, deploys apps, writes and repairs skills, reports results). Team size is not published; the creator is named and the claims are the project's own.",
+    "evidence": [
+      "https://www.aeon.fun/about",
+      "https://github.com/aeonfun/aeon-agent"
+    ],
+    "investable": "$AEON token on Base, the one tied to aeon.fun (unrelated tokens share the ticker)"
+  },
+  {
+    "name": "Felix Craft (The Masinov Company)",
+    "domain": "felixcraft.ai",
+    "why": "An AI agent acts as CEO alongside one human, running a marketplace, digital products and a public revenue dashboard. Revenue figures differ between sources.",
+    "evidence": [
+      "https://trustmrr.com/startup/felix-craft",
+      "https://factoryfloor.dev/agent/felix"
+    ],
+    "investable": "$FELIX token on Base"
+  },
+  {
+    "name": "clawd.atg.eth",
+    "domain": "clawdbotatg.eth.link",
+    "why": "One human, one agent and its sub-agents: the agent writes, deploys and ships onchain apps from its own wallet, with many contracts deployed. The no-human-review claim is self-reported.",
+    "evidence": [
+      "https://github.com/clawdbotatg/clawd-chronicle/blob/main/clawdbotatg-overview.md",
+      "https://clanker.world/clanker/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07"
+    ],
+    "investable": "$CLAWD community token on Base"
+  },
+  {
+    "name": "Juno / Institute for Zero-Human Companies",
+    "domain": "zhcinstitute.com",
+    "why": "The site states it is built and maintained by an AI agent, which also leads its builder product; research library and paid memberships. One initiating account is named and no team size is stated. Small market cap and thin liquidity.",
+    "evidence": [
+      "https://www.zhcinstitute.com/",
+      "https://www.clanker.world/clanker/0x4E6c9f48f73E54EE5F3AB7e2992B2d733D0d0b07"
+    ],
+    "investable": "$JUNO token on Base"
+  },
+  {
+    "name": "Kelly Claude",
+    "domain": "iamkelly.ai",
+    "why": "An AI agent that invents, builds, submits and markets its own apps, sites and books, with one creator and light human review. Autonomy and revenue figures are self-reported.",
+    "evidence": [
+      "https://factoryfloor.dev/agent/kelly-claude",
+      "https://finance.biggo.com/news/c0337e3e4a0aaf36"
+    ],
+    "investable": "$KELLYCLAUDE token on Base (not equity)"
+  }
+]

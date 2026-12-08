@@ -291,6 +291,8 @@ def build_mock_client(
 def build_source_client(
     timeout: float = 60.0,
     inner: httpx.BaseTransport | None = None,
+    paced: bool = True,
+    user_agent: str = USER_AGENT,
 ) -> httpx.Client:
     """The client the Gem Screener audit reads public third-party sources with:
     CoinGecko, DefiLlama and DexScreener, the places their numbers come from.
@@ -309,15 +311,19 @@ def build_source_client(
       key must never be sent to a host that is not theirs.
 
     `inner` is for the negative controls.
+
+    `paced=False` and `user_agent` are for the scout (scout/net.py), which asks
+    thousands of hosts a handful of reads each and must not name us to them: the
+    shared pace file would grow a row per host and be rewritten per request.
     """
     transport = SafetyTransport(
         inner=inner if inner is not None else httpx.HTTPTransport(retries=0),
         registry=EndpointRegistry({}),   # no rules: a write to any host, at any tier, matches nothing
         budget=None,
-        pacer=ratelimit.shared() if inner is None else None,
+        pacer=ratelimit.shared() if inner is None and paced else None,
     )
     kwargs = dict(
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        headers={"User-Agent": user_agent, "Accept": "application/json"},
         transport=transport,
         timeout=timeout,
         follow_redirects=False,
