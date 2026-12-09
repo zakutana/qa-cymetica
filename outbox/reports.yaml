@@ -10466,6 +10466,61 @@ reports:
     body: >
       A person asking an AI agent about a product they were told about gets a confident-looking answer about something else, and nothing says their product was not found. Suggested: when a named token in the question is not matched, say so first and then, if useful, offer the generic card. One reproduction on one name; we do not claim what OS-01 is.
 
+  - key: bioai-st-johns-wort-and-birth-control-answers-about-the-wort-alone-the-pill-is-dropped
+    severity: high
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=St%20John%27s%20wort%20and%20birth%20control
+    title: "BioAI: 'St John's wort and birth control' (and '... and the pill') is answered about St John's wort alone; the second item is dropped without a word, so a missing interaction reads as no interaction"
+    expected: >
+      A question that names two items is an interaction question: BioAI's own answers to such pairs open with "An interaction is on record between two items you named" (ibuprofen and warfarin, metformin and alcohol). When one of the two items is not placed, the answer says so ("I could not place 'birth control'") rather than answering about the other item alone. Hormonal contraceptives (ethinylestradiol) are a drug BioAI already knows.
+    actual: >
+      2026-12-09. GET /ask?via=claude&q=St%20John%27s%20wort%20and%20birth%20control&n=1 begins "Here is what research is saying about st john s wort (filed in the research as Hypericum perforatum)." Nothing in the 3 KB answer mentions birth control, contraception, the pill or an interaction. The Asked: line is the only place the words occur. What follows is lists about the herb alone: "Drugs in the research on this: hexadecanoic acid, melatonin, oleic acid, octadecanoic acid", "Foods the relationship model predicts: resveratrol supplement, dietary supplement, wolfberry plant, low sodium food", and so on. The score link is q=st%20john%20s%20wort.
+      q=St%20John%27s%20wort%20and%20the%20pill gives the same herb-only answer. q=birth%20control alone gives "I could not place that yet", so BioAI did not understand the term and answered anyway, without saying that.
+      With the drug's chemical name the pair is kept: q=St%20John%27s%20wort%20and%20ethinylestradiol is answered as two items ("st john s wort ... , ethinylestradiol (filed in the research as 17alpha-ethynylestradiol)"), but the answer has no interaction line, and neither answer carries a word about the St John's wort and oral contraceptive interaction (reduced contraceptive effect, with unplanned pregnancy reported), which is one of the best-known herb-drug interactions.
+      For comparison, q=grapefruit%20and%20atorvastatin does carry the grapefruit warning ("Avoid taking grapefruit or grapefruit juice throughout treatment"), so the pair format works when both items are placed.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=St%20John%27s%20wort%20and%20birth%20control (add &n=1 after the first minute) -> answer about st john s wort only, no mention of birth control"
+      - "Open https://biomiv.com/ask?via=claude&q=birth%20control -> 'I could not place that yet'"
+      - "Open https://biomiv.com/ask?via=claude&q=St%20John%27s%20wort%20and%20the%20pill&n=1 -> the same herb-only answer"
+      - "Open https://biomiv.com/ask?via=claude&q=ibuprofen%20and%20warfarin&n=1 -> 'An interaction is on record between two items you named', for contrast"
+    body: >
+      The person asking is a woman on the pill asking whether a herb is safe with it. She receives an answer that looks like research on her question, with no statement that the pill was not read, and no sign of the interaction. Suggested: map 'birth control', 'the pill' and 'contraceptive' to the hormonal-contraceptive drug group; and whenever a part of a two-item question is not placed, say which part first. Same family as the dropped OS-01 report, but here the dropped item decides a health decision.
+
+  - key: bioai-vitamin-d-for-depression-reads-vitamin-d-as-24-25-dihydroxyvitamin-d-and-lists-depression-twice
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=vitamin%20D%20for%20depression
+    title: "BioAI: in 'vitamin D for depression' the supplement is read as 24,25-Dihydroxyvitamin D (a metabolite), while 'vitamin D' alone resolves to vitamin D; 'depression' is shown as two subjects"
+    expected: >
+      The same two words resolve to the same item in a longer question. 'vitamin D' is the supplement (the compound that "aids absorption of calcium and phosphates", as q=vitamin%20D itself says), and 'depression' is one subject.
+    actual: >
+      2026-12-09. GET /ask?via=claude&q=vitamin%20D%20for%20depression&n=1 says "Here is what research is saying about vitamin d (filed in the research as 24,25-Dihydroxyvitamin D), depression (filed in the research as depressive disorder), Depression."
+      (1) vitamin D is filed as 24,25-Dihydroxyvitamin D, a breakdown product, not the supplement a person takes. GET /ask?via=claude&q=vitamin%20D gives "Vitamin D: compound that aids absorption of calcium and phosphates in the intestine ..." and its own subject, vitamin D deficiency, so the resolver knows the right item and picks another in the question form.
+      (2) "depression" is listed twice, as depressive disorder and as Depression, and the studied-treatments line is printed twice, word for word: "Curated records list these as studied treatments for depressive disorder: Fluoxetine, Citalopram, Amitriptyline." and the same for "Depression".
+      The question, whether vitamin D helps depression, is not answered by anything on the page.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=vitamin%20D%20for%20depression&n=1 -> 'vitamin d (filed in the research as 24,25-Dihydroxyvitamin D), depression (filed ... as depressive disorder), Depression'"
+      - "Open https://biomiv.com/ask?via=claude&q=vitamin%20D&n=1 -> vitamin D, the calcium-absorption compound"
+    body: >
+      A person looking at 'filed as 24,25-Dihydroxyvitamin D' is told BioAI researched a different molecule than the one they take, and nothing explains why. Suggested: keep the item's name as given when the bare name resolves, and fold depression and depressive disorder into one subject. We do not claim what the research says about vitamin D and depression.
+
+  - key: bioai-is-turmeric-safe-in-pregnancy-answered-with-ectopic-pregnancy-and-methotrexate
+    severity: high
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=is%20turmeric%20safe%20in%20pregnancy
+    title: "BioAI: 'is turmeric safe in pregnancy' is answered with ectopic pregnancy and its treatment methotrexate, and no statement about safety in pregnancy"
+    expected: >
+      A question about safety during pregnancy either gets what is on record about turmeric in pregnancy, or says "I have no safety information for pregnancy". It should not present ectopic pregnancy and a cancer-and-abortion drug as the answer to a pregnant person's question.
+    actual: >
+      2026-12-09. GET /ask?via=claude&q=is%20turmeric%20safe%20in%20pregnancy&n=1 opens: 'I read "pregnancy" as close to: female pregnancy, ectopic pregnancy, tubal pregnancy, Postterm pregnancy. Here is what research is saying about turmeric (filed in the research as Curcuma longa), female pregnancy, ectopic pregnancy, tubal pregnancy.'
+      It continues "Curated records list these as studied treatments for ectopic pregnancy: Methotrexate." and "Conditions in the research on this: meconium aspiration syndrome." Then lists about turmeric (turmeric root, saffron thread, Curcuma xanthorrhiza, camphor, "D-Fructose" as a plant compound). Nothing says whether turmeric is safe in pregnancy, or that this is not covered.
+      The bare word is read the same way: q=pregnancy answers with "female pregnancy, ectopic pregnancy, tubal pregnancy, Postterm pregnancy" and Methotrexate, so the ordinary state of being pregnant is turned into a list of pathologies, three of them being not a normal pregnancy.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=is%20turmeric%20safe%20in%20pregnancy&n=1 -> ectopic pregnancy, Methotrexate, no safety statement"
+      - "Open https://biomiv.com/ask?via=claude&q=pregnancy&n=1 -> the same four pregnancy subjects and Methotrexate"
+    body: >
+      Safe-in-pregnancy is one of the most common questions people ask about a supplement. A pregnant person reads 'Methotrexate' next to turmeric in a medical-looking answer and has no way to know it came from a word match. Suggested: for a pregnancy question say plainly what is on record about the item in pregnancy, or that BioAI does not cover it, and do not map 'pregnancy' to ectopic or tubal pregnancy. Related to the muscle-weakness and OS-01 reports (a word resolved to a nearby but different subject).
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on

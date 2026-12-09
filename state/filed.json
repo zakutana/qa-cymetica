@@ -7642,6 +7642,48 @@
     "407": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-st-johns-wort-and-birth-control-answers-about-the-wort-alone-the-pill-is-dropped",
+   "nodeids": [],
+   "report_ids": [
+    408
+   ],
+   "title": "BioAI: 'St John's wort and birth control' (and '... and the pill') is answered about St John's wort alone; the second item is dropped without a word, so a missing interaction reads as no interaction",
+   "filed_at": "2026-12-09T10:59:08+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "408": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-vitamin-d-for-depression-reads-vitamin-d-as-24-25-dihydroxyvitamin-d-and-lists-depression-twice",
+   "nodeids": [],
+   "report_ids": [
+    409
+   ],
+   "title": "BioAI: in 'vitamin D for depression' the supplement is read as 24,25-Dihydroxyvitamin D (a metabolite), while 'vitamin D' alone resolves to vitamin D; 'depression' is shown as two subjects",
+   "filed_at": "2026-12-09T10:59:14+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "409": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-is-turmeric-safe-in-pregnancy-answered-with-ectopic-pregnancy-and-methotrexate",
+   "nodeids": [],
+   "report_ids": [
+    410
+   ],
+   "title": "BioAI: 'is turmeric safe in pregnancy' is answered with ectopic pregnancy and its treatment methotrexate, and no statement about safety in pregnancy",
+   "filed_at": "2026-12-09T10:59:24+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "410": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }
