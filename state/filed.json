@@ -7628,6 +7628,20 @@
     "406": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-named-peptide-os-01-dropped-and-answered-with-the-generic-peptide-card",
+   "nodeids": [],
+   "report_ids": [
+    407
+   ],
+   "title": "BioAI: a question about the named peptide 'OS-01' is answered with the generic peptide card, without saying OS-01 is unknown, and 'neco' is shown as 'nec'",
+   "filed_at": "2026-12-09T09:24:58+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "407": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }

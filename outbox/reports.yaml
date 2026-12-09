@@ -10446,6 +10446,26 @@ reports:
     body: >
       The data is evidently kept (the orders endpoint knows the 2026-04-04 order and its full filled quantity); it is only not served. For tax and reconciliation a CSV that silently stops is the part that matters. GET requests only.
 
+  - key: bioai-named-peptide-os-01-dropped-and-answered-with-the-generic-peptide-card
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=OS-01%20peptide
+    title: "BioAI: a question about the named peptide 'OS-01' is answered with the generic peptide card, without saying OS-01 is unknown, and 'neco' is shown as 'nec'"
+    expected: >
+      When the person names a specific product BioAI does not know, the answer says so ("I could not place OS-01"), as it already does for q=OS-01, instead of presenting an answer that looks like it is about it.
+    actual: >
+      2026-12-09, reproduced from the chat screenshot the operator sent. The question "vis neco o OS-01 peptidu?" (Czech: "do you know anything about the OS-01 peptide?") is answered:
+      'I read "neco" as "nec", "peptidu" as "peptide". Peptides: Peptides are short chains of amino acids ... Below are 33 peptides and related products studied for it', followed by a graph titled "peptide (biochemical): what it interacts with" (Antimicrobial peptides, ROS and RNS production, EEF1A:GTP:aa-tRNA ...).
+      "OS-01" is not in the answer at all: the only occurrence in the 14 KB reply is the "Asked:" echo. The 33 peptides listed are semaglutide, tirzepatide, BPC-157, TB-500, GHK-Cu, ... MK-677, the same card q=BPC-157 and q=TB-500 return.
+      GET /ask?via=claude&q=OS-01%20peptide gives the same 33-peptide answer, while q=OS-01 gives 'I could not place that yet', so the same unknown name is handled two ways depending on the word "peptide" next to it.
+      The "neco" -> "nec" correction is also wrong for the person reading it: "neco" is the Czech word for "something", and the answer shows the substitution as if BioAI had understood the question.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=OS-01%20peptide (add &n=1, &n=2 until the answer appears) -> generic peptide card, no mention of OS-01"
+      - "Open https://biomiv.com/ask?via=claude&q=OS-01 -> 'I could not place that yet'"
+      - "Open https://biomiv.com/ask?via=claude&q=vis%20neco%20o%20OS-01%20peptidu%3F -> 'I read \"neco\" as \"nec\"' and the same generic card"
+    body: >
+      A person asking an AI agent about a product they were told about gets a confident-looking answer about something else, and nothing says their product was not found. Suggested: when a named token in the question is not matched, say so first and then, if useful, offer the generic card. One reproduction on one name; we do not claim what OS-01 is.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on
