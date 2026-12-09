@@ -61,9 +61,15 @@ def check() -> None:
     ask("Reply with exactly: OK", system="You answer tersely.", model="haiku", timeout=120)
 
 
+# Sources that are a market or a filed round: being named there is itself a fact about buying.
+VENUES = {"defillama", "coingecko", "geckoterminal", "dexscreener", "virtuals", "livecoinwatch", "alchemy",
+          "sec_edgar"}
+
+
 def dossier(candidate: dict, probe: dict) -> dict:
     cut = lambda rows, n: [{"url": r["url"], "text": r["text"][:320]} for r in rows[:n]]
     return {"domain": candidate["domain"], "name": candidate["name"], "named_by": candidate["seen"][:4],
+            "listed_where": [x for x in candidate["seen"] if x["source"] in VENUES],
             "own_site": {"surfaces": probe["surfaces"], "schema_org": probe["org"],
                          "about_who_does_the_work": cut(probe["ops"], 10), "output": cut(probe["output"], 5),
                          "money": cut(probe["invest"], 5)}}

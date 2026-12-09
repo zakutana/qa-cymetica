@@ -44,7 +44,9 @@ def ranked(verdicts: dict, probes: dict, candidates: dict) -> list[dict]:
                      "independent": sum(e.get("kind") == "independent" for e in evidence),
                      "investable": v.get("investable") or {}, "what": v.get("what", ""),
                      "group": group_key(domain, v, probes.get(domain) or {}),
-                     "sources": [s["source"] for s in candidates[domain]["seen"]], "evidence": evidence})
+                     "sources": [s["source"] for s in candidates[domain]["seen"]],
+                     "listed_where": [s["source"] for s in candidates[domain]["seen"] if s["source"] in judge.VENUES],
+                     "evidence": evidence})
     rows.sort(key=lambda r: (-r["score"], -r["independent"], -len(r["evidence"]), r["domain"]))
     return rows
 

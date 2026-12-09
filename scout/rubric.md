@@ -32,6 +32,8 @@ investable is a fact, never advice. status is one of
   "private" funded or raising, with no way shown for the public to take part
   "no"      nothing shows any of the above
 how: a few words (ticker, venue, round). url: the dossier URL that shows it, or "".
+"listed_where" holds market and filing directories that name the company (a token tracker, a protocol list,
+an SEC filing): treat a token row or an SEC Form C there as showing a way to buy or a round, and cite its URL.
 
 operator: the company or group behind the site if the dossier names one, otherwise "".
 what: one plain sentence on what the company does.
