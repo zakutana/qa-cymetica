@@ -7712,6 +7712,62 @@
     "412": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-czech-bolest-pain-is-read-as-blast-and-answered-with-cocaine",
+   "nodeids": [],
+   "report_ids": [
+    413
+   ],
+   "title": "BioAI: every Czech question starting with 'bolest' (pain) is read as 'blast' and answered with cocaine: 'bolest hlavy', 'bolest zad', 'bolest kloubů'",
+   "filed_at": "2026-12-11T16:53:46+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "413": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-psoriasis-diet-cites-papers-that-are-not-about-psoriasis-quail-feed-sepsis-rat-autism",
+   "nodeids": [],
+   "report_ids": [
+    414
+   ],
+   "title": "BioAI: none of the 16 PubMed papers cited for the psoriasis diet items mention psoriasis; vitamin E is supported by a laying-quail feed study, vitamin C by sepsis, folic acid by a rat autism model",
+   "filed_at": "2026-12-11T16:55:03+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "414": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-subjects-list-says-each-opens-at-once-but-gout-migraine-psoriasis-are-written-on-first-open",
+   "nodeids": [],
+   "report_ids": [
+    415
+   ],
+   "title": "BioAI: the subjects page says each listed subject 'opens BioAI's answer at once', but gout, migraine and psoriasis answered 'is being written' on first open",
+   "filed_at": "2026-12-11T16:55:13+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "415": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-czech-lupenka-without-diacritics-not-placed-while-lupenka-with-them-is-psoriasis",
+   "nodeids": [],
+   "report_ids": [
+    416
+   ],
+   "title": "BioAI: Czech 'lupenka' (no accents) is 'I could not place that yet' while 'lupénka' (with the accent) is psoriasis; 'zácpa' is first read as the new word 'cpa', 'zacpa' is not",
+   "filed_at": "2026-12-11T16:56:16+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "416": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }

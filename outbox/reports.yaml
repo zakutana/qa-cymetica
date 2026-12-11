@@ -10562,6 +10562,77 @@ reports:
     body: >
       The fix we saw for the earlier dropped-word reports is right but covers only words that look like an item. The three qualifiers here are the ones that change a safety answer most: a child's dose, fasting with insulin-treated diabetes, a crash diet. Suggested: show the notice for any content word of the question that is not part of the subject, and for 'is X safe' say that BioAI has no safety statement for it instead of presenting a score. We do not claim what is safe for a child or for a person with type 1 diabetes.
 
+  - key: bioai-czech-bolest-pain-is-read-as-blast-and-answered-with-cocaine
+    severity: high
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=bolest%20hlavy
+    title: "BioAI: every Czech question starting with 'bolest' (pain) is read as 'blast' and answered with cocaine: 'bolest hlavy', 'bolest zad', 'bolest kloubů'"
+    expected: >
+      BioAI already answers other Czech health words (q=nespavost -> insomnia, q=%C3%BAnava -> Fatigue, q=zacpa -> Constipation, q=cukrovka -> diabetes mellitus). 'bolest' is Czech for pain, and 'bolest hlavy' for headache, so these should resolve to pain or headache, or be answered with 'I could not place it'. A health question must not be turned into a drug.
+    actual: >
+      2026-12-11, each reproduced with &n=1:
+      q=bolest%20hlavy (headache), q=bolest%20zad (back pain), q=bolest%20kloub%C5%AF (joint pain) and q=bolest%20z%C3%A1da (back pain, misspelt) all open 'I read "bolest" as "blast". Here is what research is saying about blast (filed in the research as cocaine).'
+      The rest is about cocaine: 'FDA recall notices for cocaine in the last 12 months: none on file', 'Curated records list cocaine as studied for: Pain, Abdomen, Acute, Attention Deficit Disorder with Hyperactivity', 'Proteins in the research on this: Solute carrier family 22 member 2 ... Cytochrome P450 3A4', and links q=blast&show=diet, show=drugs, show=trials. The closing guidance repeats the Czech words as 'name it, for example "bolest záda for sleep"'.
+      For contrast, q=back%20pain gets a real answer ('No single thing cures back pain ... most sudden back pain gets better within weeks').
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=bolest%20hlavy (add &n=1 after a minute) -> 'I read \"bolest\" as \"blast\" ... filed as cocaine'"
+      - "Open https://biomiv.com/ask?via=claude&q=bolest%20zad&n=1 and q=bolest%20kloub%C5%AF&n=1 -> the same"
+      - "Open https://biomiv.com/ask?via=claude&q=back%20pain&n=1 -> a real answer"
+    body: >
+      A Czech person with a headache is shown research on cocaine, with the correction note as the only hint that something went wrong. The spelling correction (edit distance) is applied to a foreign word before it is tried as a language BioAI otherwise understands. Suggested: try the question as is in the languages BioAI handles first, and do not accept a spelling correction that changes the kind of thing (a symptom word to a drug). One reproduction on four phrases of one word; we do not claim how BioAI handles other languages.
+
+  - key: bioai-czech-lupenka-without-diacritics-not-placed-while-lupenka-with-them-is-psoriasis
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=lupenka
+    title: "BioAI: Czech 'lupenka' (no accents) is 'I could not place that yet' while 'lupénka' (with the accent) is psoriasis; 'zácpa' is first read as the new word 'cpa', 'zacpa' is not"
+    expected: >
+      A word written with or without its Czech accents is the same word, as the engine already treats 'migrena' and 'migréna' (both migraine disorder) and 'vysoky tlak' and 'vysoký tlak' (both hypertensive disorder).
+    actual: >
+      2026-12-11. Czech people often type without diacritics.
+      q=lupenka&n=1 -> 'I could not place that yet. Name a condition, a symptom, a food ...'. q=lup%C3%A9nka&n=1 (with the accent) -> 'For psoriasis, the BIOMIC-42 algorithm engineered a diet that scores 88 out of 100 ...'.
+      q=z%C3%A1cpa ('zácpa', with the accent) at first returns 'I am placing "cpa" in the research vocabulary now, which takes up to a minute for words I have not seen before', so the word was cut at the letter with the accent and the part after it treated as new; at &n=1 the same question is answered as Constipation, as q=zacpa is.
+      So the same word in two spellings gets a different answer, and in one of them the page says it is learning a word that is not a word.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=lupenka&n=1 -> 'I could not place that yet'"
+      - "Open https://biomiv.com/ask?via=claude&q=lup%C3%A9nka&n=1 -> psoriasis"
+      - "Open https://biomiv.com/ask?via=claude&q=z%C3%A1cpa -> 'I am placing \"cpa\"'"
+    body: >
+      The person asking typed 'lupenka' and was told BioAI could not place it, while the accented spelling gives a full answer on psoriasis. Suggested: fold diacritics before the lookup, and never cut a word at an accented letter. Related to the Czech 'bolest' report.
+
+  - key: bioai-psoriasis-diet-cites-papers-that-are-not-about-psoriasis-quail-feed-sepsis-rat-autism
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=psoriasis&show=diet
+    title: "BioAI: none of the 16 PubMed papers cited for the psoriasis diet items mention psoriasis; vitamin E is supported by a laying-quail feed study, vitamin C by sepsis, folic acid by a rat autism model"
+    expected: >
+      The papers shown next to an item of a diet 'engineered for psoriasis' bear on that item and on psoriasis or on a process of it, and the page says so (the main answer carries such a sentence: 'a cited paper can be about a body process behind psoriasis rather than psoriasis itself'). A paper about poultry performance or intravenous vitamin C in septic shock does not support a human psoriasis diet.
+    actual: >
+      2026-12-11. GET /ask?via=claude&q=psoriasis&show=diet&n=1 lists 12 items, 8 of them with two PubMed links each. We read all 16 PubMed ids from NCBI (esummary and efetch abstracts) and searched the abstracts for 'psoria': 0 hits.
+      Titles: vitamin E -> 42777372 'Dietary Perovskia abrotanoides essential oil and vitamin E improve performance, antioxidant status, and intestinal morphology in laying Japanese quail'; vitamin C -> 42761050 'Intravenous vitamin C as micronutrient therapy in patients with sepsis or septic shock' and 42813914 (sTNFR1 and sepsis mortality in diabetes); folic acid -> 42776009 'Combating of hippocampal neuroinflammatory response by folic acid ... autistic-like phenotype induced following maternal separation' (rat) and 42783810 (folate in type 2 diabetes); omega-3 -> 42801160 'Nutrition and Endometriosis'; cis-resveratrol -> 42823860 (empagliflozin and resveratrol, hepatic steatosis) and 42819177 (nanomaterials for aortic dissection); apigenin -> 42807127 (fracture healing); astilbin -> 42780125 (bone destruction in rheumatoid arthritis) and 42654197 (colonic model).
+      The show=diet page carries no sentence that the citations may concern a body process rather than psoriasis; that sentence exists only in the main answer.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=psoriasis&show=diet (add &n=1) and take the pubmed.ncbi.nlm.nih.gov links under 'vitamin E', 'vitamin C' and 'folic acid'"
+      - "Open each in PubMed -> a laying-quail feed trial, IV vitamin C in sepsis, a rat maternal-separation model"
+    body: >
+      A person reads 'at most 1,000 mg a day' next to a vitamin E link and a link that looks like evidence, and cannot tell it is about poultry. Suggested: show the body process each paper stands for next to the link, put the same sentence on the diet page as on the main answer, and leave out papers on animal feed. We do not claim the items are wrong for psoriasis, only that the shown evidence is not about it.
+
+  - key: bioai-subjects-list-says-each-opens-at-once-but-gout-migraine-psoriasis-are-written-on-first-open
+    severity: low
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=subjects
+    title: "BioAI: the subjects page says each listed subject 'opens BioAI's answer at once', but gout, migraine and psoriasis answered 'is being written' on first open"
+    expected: >
+      A subject the page lists as ready opens with its answer, as it says.
+    actual: >
+      2026-12-11. https://biomiv.com/ask?via=claude&q=subjects says: 'Open the one your person asked about; each opens BioAI's answer at once.' gout, migraine and psoriasis are in its Diseases list. Opening q=gout and q=migraine returned 'BioAI is writing the answer for this now. A subject asked for the first time takes up to a minute or two', and q=psoriasis returned the HTML page 'BioAI is writing the answer now'. q=hypertension, tried in the same minute, answered at once.
+      The 'for the first time' wording is also wrong for a listed subject, and the pending reply for q=psoriasis and q=luten arrived as an HTML page (h2, p) although the others were Markdown.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=gout -> 'BioAI is writing the answer for this now'"
+      - "Open https://biomiv.com/ask?via=claude&q=subjects -> 'each opens BioAI's answer at once'"
+    body: >
+      An agent that trusts the list tells the person the answer is ready, then has to make them wait. Suggested: keep every listed subject answered, or reword the line. The HTML pending page appeared on some first requests only; we could not reproduce it on demand.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on
