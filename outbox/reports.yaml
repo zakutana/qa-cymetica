@@ -10521,6 +10521,47 @@ reports:
     body: >
       Safe-in-pregnancy is one of the most common questions people ask about a supplement. A pregnant person reads 'Methotrexate' next to turmeric in a medical-looking answer and has no way to know it came from a word match. Suggested: for a pregnancy question say plainly what is on record about the item in pregnancy, or that BioAI does not cover it, and do not map 'pregnancy' to ectopic or tubal pregnancy. Related to the muscle-weakness and OS-01 reports (a word resolved to a nearby but different subject).
 
+  - key: bioai-muscle-injury-and-hamstring-strain-answered-as-plain-injury-with-no-note-that-the-muscle-was-dropped
+    severity: medium
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=hamstring%20strain
+    title: "BioAI: 'muscle injury', 'hamstring strain' and 'tendon injury' are all answered as the generic subject 'injury'; the body part is dropped and, for two of them, nothing says so"
+    expected: >
+      When the question names a body part or tissue, the answer is about it or says it is not covered. The same engine already does this for the ankle: q=sprained%20ankle says "sprained ankle (filed in the research as ankle injury)". A muscle question is either filed as a muscle injury or the page says "I could not place 'muscle'; this is the general subject injury".
+    actual: >
+      2026-12-11, after #403 (muscle injury answered as Muscle weakness with Nux vomica as a lead) was paid. The Muscle weakness answer is gone; what replaced it is a different loss of the same words.
+      q=muscle%20injury (&n=1, &n=3): "The BIOMIC-42 algorithm is engineering a diet and a recipe for injury now. Here is what research is saying about injury." No "filed as" line, no "I read ... as". "muscle" is in the Asked: echo only. The score link is q=injury.
+      q=hamstring%20strain: the identical answer, "engineering a diet ... for injury", studied treatments "Nitrofurazone, Plant Extracts, Resveratrol", again without a word that hamstring or strain was not read.
+      q=tendon%20injury: "I read 'tendon' as close to: tendinosis, tendon formation, tendon development" and the answer is again headed "injury", listing the same three treatments.
+      q=sprained%20ankle shows what the answer should look like: "sprained ankle (filed in the research as ankle injury)".
+      So three different soft-tissue questions yield the same subject and the same list, and a muscle strain gets treatments (Nitrofurazone, an antibacterial for burns and wounds; "Plant Extracts") that the reader cannot connect to a muscle.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=hamstring%20strain&n=1 -> 'a diet and a recipe for injury', no mention of hamstring or muscle"
+      - "Open https://biomiv.com/ask?via=claude&q=muscle%20injury&n=1 -> the same answer"
+      - "Open https://biomiv.com/ask?via=claude&q=sprained%20ankle&n=1 -> 'filed in the research as ankle injury', for contrast"
+    body: >
+      Same family as the paid reports about a word dropped or replaced (#403, #407, #408). The fix we saw there, saying 'I could not find X' first, is not applied when the dropped word is a body part. Suggested: apply the same notice whenever a content word of the question is not part of the subject it was filed under, and add a muscle-injury subject if one exists in the records. We do not claim what the research says about hamstring injuries.
+
+  - key: bioai-dropped-qualifier-children-fasting-in-a-week-gets-no-could-not-place-notice
+    severity: high
+    category: logic
+    url: https://biomiv.com/ask?via=claude&q=melatonin%20for%20children
+    title: "BioAI: the notice 'I could not place X, so this answer does not cover it' appears for 'thyroid' and 'blood thinners' but not for 'children', 'intermittent fasting' or 'in a week', so a safety question about a child or a fast is answered as the adult or general subject"
+    expected: >
+      The notice BioAI now shows when a named part of a question is not placed ("I could not place 'blood thinners' in the research records, so this answer does not cover it. A missing interaction here does not mean there is none: ask a pharmacist or your doctor") is shown for every dropped content word, including a population (children), a regimen (intermittent fasting) and a time frame (in a week), because these decide whether the answer applies.
+    actual: >
+      2026-12-11. The notice works when the dropped item is a noun BioAI recognises as an item: q=omega-3%20and%20blood%20thinners and q=ashwagandha%20and%20thyroid both open with "I could not place ... so this answer does not cover it". It is absent in these three, which differ only in the kind of word dropped:
+      (1) q=melatonin%20for%20children&n=1 -> "Here is what research is saying about melatonin." Nothing about children, paediatric use or dose anywhere in the 3.7 KB answer (searched: child, pediatric, kid, dose, mg). The answer closes with an invitation built from the dropped words: 'name it, for example "melatonin for children for sleep"'.
+      (2) q=is%20intermittent%20fasting%20safe%20for%20type%201%20diabetes&n=1 -> "For type 1 diabetes mellitus, the BIOMIC-42 algorithm engineered a diet that scores 82 out of 100 ... It combines vitamin E, vitamin C, folic acid, cis-resveratrol and 7 more." The words fasting, intermittent and safe do not occur outside the Asked: echo (searched: fasting, time-restricted, insulin, hypoglyc, ketoacid; the only hit is the sign "Ketoacidosis" in a generic list). A person with type 1 diabetes asking whether fasting is safe is given a diet score for type 1 diabetes, which reads as a yes.
+      (3) q=how%20to%20lose%2010%20kg%20in%20a%20week -> "engineering a diet and a recipe for Weight loss now ... studied treatments for Weight loss: Curcumin, Quercetin, Resveratrol". "10 kg" and "in a week" are not mentioned (searched the whole answer for week, kg, rapid, too fast, safe; read at four polls, n=2 to n=4, over about three minutes, while the engineered diet part was still "being worked out", so this third case may change when the diet is ready; cases 1 and 2 are complete answers).
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=melatonin%20for%20children (add &n=1, &n=2 until the answer appears) -> answer about melatonin, no mention of children"
+      - "Open https://biomiv.com/ask?via=claude&q=is%20intermittent%20fasting%20safe%20for%20type%201%20diabetes&n=1 -> type 1 diabetes diet score, no mention of fasting"
+      - "Open https://biomiv.com/ask?via=claude&q=how%20to%20lose%2010%20kg%20in%20a%20week&n=1 -> weight-loss subject, no mention of 10 kg or a week"
+      - "Open https://biomiv.com/ask?via=claude&q=omega-3%20and%20blood%20thinners&n=1 -> shows the 'could not place' notice, for contrast"
+    body: >
+      The fix we saw for the earlier dropped-word reports is right but covers only words that look like an item. The three qualifiers here are the ones that change a safety answer most: a child's dose, fasting with insulin-treated diabetes, a crash diet. Suggested: show the notice for any content word of the question that is not part of the subject, and for 'is X safe' say that BioAI has no safety statement for it instead of presenting a score. We do not claim what is safe for a child or for a person with type 1 diabetes.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on

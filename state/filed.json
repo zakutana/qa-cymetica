@@ -7639,7 +7639,7 @@
    "filed_at": "2026-12-09T09:24:58+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "407": "pending"
+    "407": "paid"
    },
    "withdrawn": false
   },
@@ -7653,7 +7653,7 @@
    "filed_at": "2026-12-09T10:59:08+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "408": "pending"
+    "408": "paid"
    },
    "withdrawn": false
   },
@@ -7667,7 +7667,7 @@
    "filed_at": "2026-12-09T10:59:14+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "409": "pending"
+    "409": "paid"
    },
    "withdrawn": false
   },
@@ -7681,7 +7681,21 @@
    "filed_at": "2026-12-09T10:59:24+00:00",
    "verdicts_sent": [],
    "their_status": {
-    "410": "pending"
+    "410": "paid"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "bioai-muscle-injury-and-hamstring-strain-answered-as-plain-injury-with-no-note-that-the-muscle-was-dropped",
+   "nodeids": [],
+   "report_ids": [
+    411
+   ],
+   "title": "BioAI: 'muscle injury', 'hamstring strain' and 'tendon injury' are all answered as the generic subject 'injury'; the body part is dropped and, for two of them, nothing says so",
+   "filed_at": "2026-12-11T16:25:48+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "411": "pending"
    },
    "withdrawn": false
   }
