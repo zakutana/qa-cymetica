@@ -10546,7 +10546,7 @@ reports:
     severity: high
     category: logic
     url: https://biomiv.com/ask?via=claude&q=melatonin%20for%20children
-    title: "BioAI: the notice 'I could not place X, so this answer does not cover it' appears for 'thyroid' and 'blood thinners' but not for 'children', 'intermittent fasting' or 'in a week', so a safety question about a child or a fast is answered as the adult or general subject"
+    title: "BioAI: 'could not place X' shows for 'thyroid' and 'blood thinners' but not for 'children', 'intermittent fasting', 'in a week'; the safety question is answered as the general subject"
     expected: >
       The notice BioAI now shows when a named part of a question is not placed ("I could not place 'blood thinners' in the research records, so this answer does not cover it. A missing interaction here does not mean there is none: ask a pharmacist or your doctor") is shown for every dropped content word, including a population (children), a regimen (intermittent fasting) and a time frame (in a week), because these decide whether the answer applies.
     actual: >

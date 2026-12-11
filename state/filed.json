@@ -7698,6 +7698,20 @@
     "411": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-dropped-qualifier-children-fasting-in-a-week-gets-no-could-not-place-notice",
+   "nodeids": [],
+   "report_ids": [
+    412
+   ],
+   "title": "BioAI: 'could not place X' shows for 'thyroid' and 'blood thinners' but not for 'children', 'intermittent fasting', 'in a week'; the safety question is answered as the general subject",
+   "filed_at": "2026-12-11T16:30:53+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "412": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }
