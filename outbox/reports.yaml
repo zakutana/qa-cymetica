@@ -10633,6 +10633,24 @@ reports:
     body: >
       An agent that trusts the list tells the person the answer is ready, then has to make them wait. Suggested: keep every listed subject answered, or reword the line. The HTML pending page appeared on some first requests only; we could not reproduce it on demand.
 
+  - key: bioai-ask-returns-the-connect-page-instead-of-an-answer-for-every-subject-for-over-fourteen-minutes
+    severity: high
+    category: api
+    url: https://biomiv.com/ask?via=claude&q=gout
+    title: "BioAI: GET /ask?via=claude&q=<subject> returns the 'You are connected to BioAI' intro page instead of an answer for every subject we tried, for 14+ minutes, while q=subjects and the JSON API work"
+    expected: >
+      A request with a subject returns that subject's answer, or the 'BioAI is writing the answer for this now' notice with a link to check again, as before. The intro page is for an empty q or q=connect.
+    actual: >
+      2026-12-14, first seen 10:43 UTC, still the same at 10:57:26 UTC. GET https://biomiv.com/ask?via=claude&q=<x> answers 200, Content-Type text/markdown, 6,572 bytes, beginning '# You are connected to BioAI', for q=gout, hypertension, back pain, headache, ibuprofen and warfarin, psoriasis, kratom, tinnitus, type 2 diabetes, 'bolest hlavy', and a nonsense word (xyzzy), with and without &n=1 and &show=diet. The same in the built-in browser, so it is not our client. The response has no x-ratelimit headers, and the rate-limit header of other endpoints shows 1988 of 2000 left, so we are not throttled.
+      At the same time https://biomiv.com/ask?via=claude&q=subjects answers normally and https://biomiv.com/api/v1/healthspan/score?q=psoriasis and /discover/cards?q=gout answer 'status: ready' with data.
+      Between 10:43 and 10:46 one query, q=headache, returned the HTML 'BioAI is writing the answer now' page, and q=back%20pain answered once at 10:44, then returned the intro page too.
+    steps:
+      - "Open https://biomiv.com/ask?via=claude&q=gout -> the 'You are connected to BioAI' page"
+      - "Open https://biomiv.com/ask?via=claude&q=xyzzy -> the same page (a nonsense word should say 'I could not place that yet')"
+      - "Open https://biomiv.com/api/v1/healthspan/score?q=psoriasis -> status: ready, score 88, for contrast"
+    body: >
+      An AI agent that follows the connect page reads the answer as 'connected' again, tells the person it is connected and asks which condition they want, which loops without any visible failure. It looks like a deploy or a routing state, and may be over by the time this is read. Suggested: if the answer cannot be produced, say so ('BioAI cannot answer right now, try again in a minute') instead of serving the intro page. We could not tell the cause from outside.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on

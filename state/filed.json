@@ -7768,6 +7768,20 @@
     "416": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-ask-returns-the-connect-page-instead-of-an-answer-for-every-subject-for-over-fourteen-minutes",
+   "nodeids": [],
+   "report_ids": [
+    417
+   ],
+   "title": "BioAI: GET /ask?via=claude&q=<subject> returns the 'You are connected to BioAI' intro page instead of an answer for every subject we tried, for 14+ minutes, while q=subjects and the JSON API work",
+   "filed_at": "2026-12-14T10:57:56+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "417": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }
