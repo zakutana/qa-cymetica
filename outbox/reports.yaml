@@ -10651,6 +10651,23 @@ reports:
     body: >
       An AI agent that follows the connect page reads the answer as 'connected' again, tells the person it is connected and asks which condition they want, which loops without any visible failure. It looks like a deploy or a routing state, and may be over by the time this is read. Suggested: if the answer cannot be produced, say so ('BioAI cannot answer right now, try again in a minute') instead of serving the intro page. We could not tell the cause from outside.
 
+  - key: bioai-weight-loss-diet-lists-only-energy-dense-foods-while-its-own-advice-says-smaller-portions-of-them
+    severity: medium
+    category: logic
+    url: https://biomiv.com/api/v1/healthspan/score?q=weight%20loss
+    title: "BioAI: the diet 'engineered for Weight loss' (84/100) is foods like salted sunflower seeds, peanut oil, almonds, pistachios and avocado, while the same subject's answer says 'smaller portions of energy-dense foods'"
+    expected: >
+      A diet presented as engineered for weight loss either says what it does not cover (energy intake, portions) or does not recommend, without a caveat, the food groups that the same subject's own advice says to eat smaller portions of.
+    actual: >
+      2026-12-16. GET /api/v1/healthspan/score?q=weight%20loss -> status ready, indication 'Weight loss', biomic_score 84. Its food_sources, the foods that provide the items, are: sunflower seed kernels (oil roasted, with salt added, and without salt), acerola juice, peanut, peanut oil, avocado, almond, sesame flour (low-fat), cottonseed flour, sesame seeds, pistachio nuts (dry roasted, with salt added). Nine of the eleven are seeds, nuts or oils, and a tenth is avocado.
+      The text answer to q=weight%20loss (from /ask, same day) says under 'What to eat': 'To lose weight: build meals around vegetables, fruit, protein and low-fat dairy, with smaller portions of energy-dense foods.' So the engineered diet leans on exactly the foods its own advice says to cut down, and nothing on the diet page says how much of them or that the score is for micronutrient coverage and not for energy intake. The words calorie, kcal and portion do not occur in the score response (searched; the only hit for 'calories' is an ICD code title).
+      q=obesity, 'engineered diet scores 84 out of 100', lists peanut and peanut oil, sunflower seeds and sun-dried tomatoes in the same way.
+    steps:
+      - "Open https://biomiv.com/api/v1/healthspan/score?q=weight%20loss and read nutrigenomic_cocktail.food_sources -> salted sunflower seeds, peanut oil, almonds, pistachios, avocado"
+      - "Open https://biomiv.com/ask?via=claude&q=weight%20loss&n=1 and read 'What to eat' -> 'smaller portions of energy-dense foods'"
+    body: >
+      A person asking how to lose weight quickly is shown a 84/100 diet and may read it as a fast-weight-loss plan. Suggested: put one line on the diet page that the score measures micronutrient and body-process coverage, not energy balance, and for weight and obesity add a portion limit for the nuts, seeds and oils it lists. We do not claim these foods are bad; only that the page and its own advice disagree.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on
