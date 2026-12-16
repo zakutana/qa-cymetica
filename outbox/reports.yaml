@@ -10655,7 +10655,7 @@ reports:
     severity: medium
     category: logic
     url: https://biomiv.com/api/v1/healthspan/score?q=weight%20loss
-    title: "BioAI: the diet 'engineered for Weight loss' (84/100) is foods like salted sunflower seeds, peanut oil, almonds, pistachios and avocado, while the same subject's answer says 'smaller portions of energy-dense foods'"
+    title: "BioAI: the diet 'engineered for Weight loss' (84/100) is salted sunflower seeds, peanut oil, almonds, pistachios; the same subject's advice says smaller portions of energy-dense foods"
     expected: >
       A diet presented as engineered for weight loss either says what it does not cover (energy intake, portions) or does not recommend, without a caveat, the food groups that the same subject's own advice says to eat smaller portions of.
     actual: >

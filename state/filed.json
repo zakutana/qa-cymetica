@@ -7782,6 +7782,20 @@
     "417": "paid"
    },
    "withdrawn": false
+  },
+  {
+   "key": "bioai-weight-loss-diet-lists-only-energy-dense-foods-while-its-own-advice-says-smaller-portions-of-them",
+   "nodeids": [],
+   "report_ids": [
+    418
+   ],
+   "title": "BioAI: the diet 'engineered for Weight loss' (84/100) is salted sunflower seeds, peanut oil, almonds, pistachios; the same subject's advice says smaller portions of energy-dense foods",
+   "filed_at": "2026-12-16T11:55:34+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "418": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }
