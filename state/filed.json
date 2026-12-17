@@ -7796,6 +7796,38 @@
     "418": "pending"
    },
    "withdrawn": false
+  },
+  {
+   "key": "ma-fund-model-index-doubles-in-one-day",
+   "nodeids": [
+    "tests/rest/test_ma_fund_model_index_not_one_day.py::test_ma_fund_model_index_not_one_day"
+   ],
+   "report_ids": [
+    426
+   ],
+   "title": "M&A Ripple Fund: the +83.67% \"Model\" (index price $183.67, the chart) is one day, 24 Nov, +100.2%, on a TPG -> BILL basket of +775%; without it the model is -8%, as the executed fills (-7.14%)",
+   "filed_at": "2026-12-17T11:32:17+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "426": "pending"
+   },
+   "withdrawn": false
+  },
+  {
+   "key": "ma-fund-open-baskets-tile-counts-ten-that-never-opened",
+   "nodeids": [
+    "tests/rest/test_ma_fund_open_baskets_are_open.py::test_ma_fund_open_baskets_are_open"
+   ],
+   "report_ids": [
+    427
+   ],
+   "title": "M&A Ripple Fund: \"Open baskets 12\", but 10 of the 12 were entered 22 Aug to 7 Sep, have held 0 days and show no return",
+   "filed_at": "2026-12-17T11:32:28+00:00",
+   "verdicts_sent": [],
+   "their_status": {
+    "427": "pending"
+   },
+   "withdrawn": false
   }
  ]
 }

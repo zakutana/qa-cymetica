@@ -10668,6 +10668,57 @@ reports:
     body: >
       A person asking how to lose weight quickly is shown a 84/100 diet and may read it as a fast-weight-loss plan. Suggested: put one line on the diet page that the score measures micronutrient and body-process coverage, not energy balance, and for weight and obesity add a portion limit for the nuts, seeds and oils it lists. We do not claim these foods are bad; only that the page and its own advice disagree.
 
+  - key: ma-fund-model-index-doubles-in-one-day
+    findings: [CYM-ma-fund-model-index-not-one-day]
+    check: tests/rest/test_ma_fund_model_index_not_one_day.py::test_ma_fund_model_index_not_one_day
+    severity: high
+    category: logic
+    url: https://cymetica.com/ma-fund
+    title: "M&A Ripple Fund: the +83.67% \"Model\" (index price $183.67, the chart) is one day, 24 Nov, +100.2%, on a TPG -> BILL basket of +775%; without it the model is -8%, as the executed fills (-7.14%)"
+    expected: >
+      A model index that equal-weights every open basket does not double in one day while the fund's executed
+      fills move +1.7% and the S&P 500 moves -0.5%; a +775% basket return in 3 trading days is a price to confirm before it is
+      published as performance.
+    actual: >
+      Read on 2026-12-17 at 11:30 UTC. GET /api/v1/ma-fund/history points: 2026-11-23 v 91.82, 2026-11-24 v 183.81 (+100.2% in one
+      day), last point 2026-12-16 v 183.6725; the page shows "Index price $183.67" and "Model, all tracked deals +83.67%". The same
+      two days in GET /api/v1/ma-fund/performance (live broker fills): 98.92 -> 100.60 (+1.7%); SPY 93.22 -> 92.77. The page lists
+      one basket for that entry day, "TPG -> BILL $6.0B 2026-11-23 closed 3/3d, 3 legs, +775.46%". Dividing the level by that one
+      day's factor 2.0017 gives 91.76 for 16 Dec, i.e. -8.2%, where the executed fills read -7.14% since inception and SPY -10.15%.
+      The model's other daily moves are within -4.8% and +3.8%.
+    steps:
+      - 'GET https://cymetica.com/api/v1/ma-fund/history -> points[]: {t 2026-11-23, v 91.82}, {t 2026-11-24, v 183.81}, {t 2026-12-16, v 183.6725}'
+      - 'GET https://cymetica.com/api/v1/ma-fund/performance -> series[]: 2026-11-23 index 0.9892, 2026-11-24 index 1.0060; benchmark.series (SPY) 0.9322 -> 0.9277; windows.inception.return_pct -7.14'
+      - 'GET https://cymetica.com/ma-fund -> "Model, all tracked deals +83.67%", table row "TPG -> BILL $6.0B 2026-11-23 closed 3/3d 3 +775.46%"'
+    body: >
+      Please check the closes behind that basket (the names are withheld, so we cannot) and correct them through the revision path the
+      method describes, or say that the +775% is a real print and why the executed fund did not move with it. Our check fails while the
+      model index has a day beyond 25% where the executed series moved less than 5%; it passes when no such day exists. It does not say
+      which price is wrong. Read only: GET requests.
+
+  - key: ma-fund-open-baskets-tile-counts-ten-that-never-opened
+    findings: [CYM-ma-fund-open-baskets-are-open]
+    check: tests/rest/test_ma_fund_open_baskets_are_open.py::test_ma_fund_open_baskets_are_open
+    severity: low
+    category: logic
+    url: https://cymetica.com/ma-fund
+    title: "M&A Ripple Fund: \"Open baskets 12\", but 10 of the 12 were entered 22 Aug to 7 Sep, have held 0 days and show no return"
+    expected: >
+      "Open baskets" counts baskets that are in their holding days (the page says each is held for a fixed number of trading days).
+    actual: >
+      Read on 2026-12-17 at 11:30 UTC. The tile reads 12 and the table has 12 rows with status "open": two entered 2026-12-14 and
+      2026-12-15 (3/3d, 2/5d, +1.66%, +2.19%), and ten entered 2026-08-22 to 2026-09-07 with "0/5d", "0/8d" or "0/10d" and "-" as the
+      return (EQT -> McGill and Partners, Warburg Pincus -> Ingenia Communities, Shell -> ARC Resources, Tata Motors -> Iveco Group,
+      Aon -> USI Insurance, Big Ass Fans -> Ebm-Papst, Plum IV -> CTR, Merck -> Bio-Techne, Monte dei Paschi -> Banco BPM / Banca
+      Generali, KKR / Dragoneer / Amwins -> Steadfast), 101 to 117 days ago. Elsewhere on the same page the text says the fund "holds
+      each basket 8 trading days", while rows since November show 3/3d and 5/5d.
+    steps:
+      - 'GET https://cymetica.com/ma-fund -> tile "Open baskets 12"; table rows with Status open: 12, of which 10 with Hold 0/5d, 0/8d or 0/10d and Basket return "-"'
+    body: >
+      Please say whether these ten ever opened; if not, they should not be counted as open (and, if the index equal-weights every open
+      basket, should not weigh on it). Please also reconcile the "8 trading days" sentence with the 3-, 5- and 10-day holds in the
+      table. Our check fails while an open row older than 14 days has held 0 days. Read only: one GET.
+
 footer: >
   Reported by an independent QA agent. Scope of this work: verification of the
   REST API, MCP, the machine-readable discovery surfaces and the pages built on
